@@ -1,0 +1,18 @@
+{
+  "name": "PeakForm | All-Round Fitness & Flow",
+  "short_name": "PeakForm",
+  "description": "High-performance offline fitness, workout tracker & macro scanner",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0A0606",
+  "theme_color": "#0A0606",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

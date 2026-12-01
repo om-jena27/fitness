@@ -1,0 +1,293 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-main: #0A0606;
+  }
+
+  html, body {
+    background-color: var(--bg-main);
+    color: #F8FAFC;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-touch-callout: none;
+    overscroll-behavior-y: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Universal zero-delay tap handling & no highlight grey rectangles */
+  *, *::before, *::after {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+  }
+
+  /* Prevent accidental text selection when rapidly tapping buttons/tabs */
+  button, nav, .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Glassmorphism primitives - Molten Obsidian Glass with GPU hardware acceleration */
+.glass-panel {
+  background: rgba(26, 14, 14, 0.72);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 6px 24px 0 rgba(0, 0, 0, 0.38);
+  transform: translateZ(0);
+}
+
+.glass-panel-elevated {
+  background: rgba(36, 18, 18, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 30px 0 rgba(0, 0, 0, 0.48);
+  transform: translateZ(0);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.glass-input {
+  background: rgba(22, 12, 12, 0.85);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #F8FAFC;
+}
+
+.glass-input:focus {
+  border-color: rgba(249, 115, 22, 0.8);
+  box-shadow: 0 0 16px rgba(249, 115, 22, 0.35);
+  outline: none;
+}
+
+/* Animated gradient background mesh - Molten Crimson Red, Solar Flame Orange & Amber Gold */
+.bg-mesh {
+  background-image: 
+    radial-gradient(at 15% 15%, rgba(239, 68, 68, 0.18) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(249, 115, 22, 0.16) 0px, transparent 50%),
+    radial-gradient(at 50% 75%, rgba(245, 158, 11, 0.12) 0px, transparent 55%),
+    radial-gradient(at 80% 90%, rgba(225, 29, 72, 0.12) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Mobile high-performance list item rendering containment */
+.mobile-list-item {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 74px;
+}
+
+/* Mobile smooth momentum scrolling */
+.mobile-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  scroll-behavior: smooth;
+}
+
+/* Instant tactile feedback on tap */
+.tap-bounce {
+  transition: transform 0.08s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.08s ease;
+}
+.tap-bounce:active {
+  transform: scale(0.97);
+  opacity: 0.92;
+}
+
+/* Safe area insets for notches, dynamic islands & home bars */
+.safe-top-padding {
+  padding-top: max(env(safe-area-inset-top, 0px), 16px);
+}
+.safe-bottom-padding {
+  padding-bottom: max(calc(env(safe-area-inset-bottom, 0px) + 84px), 96px);
+}
+.nav-safe-bottom {
+  bottom: max(calc(env(safe-area-inset-bottom, 0px) + 10px), 12px);
+}
+
+/* Smooth custom scrollbars */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.5);
+}
+
+/* =========================================================================
+   DYNAMIC THEME ENGINE
+   When [data-theme] is set on html or root, automatically remaps:
+   - Primary Gradients (buttons, progress bars, highlights)
+   - Accent Text Colors (orange-300, 400, 500)
+   - Border Colors (border-orange-*)
+   - Backgrounds & Badges (bg-orange-500/*)
+   - Box Shadows & Glows
+   ========================================================================= */
+
+:root,
+[data-theme="solar-flame"],
+html[data-theme="solar-flame"] {
+  --theme-accent-gradient: linear-gradient(135deg, #DC2626 0%, #F97316 50%, #FBBF24 100%);
+  --theme-primary: #F97316;
+  --theme-secondary: #DC2626;
+  --theme-tertiary: #FBBF24;
+  --theme-text: #FB923C;
+  --theme-text-light: #FDBA74;
+  --theme-border: rgba(249, 115, 22, 0.35);
+  --theme-bg-subtle: rgba(249, 115, 22, 0.12);
+  --theme-glow: rgba(249, 115, 22, 0.3);
+}
+
+[data-theme="cyber-titan"],
+html[data-theme="cyber-titan"] {
+  --theme-accent-gradient: linear-gradient(135deg, #2563EB 0%, #06B6D4 50%, #2DD4BF 100%);
+  --theme-primary: #06B6D4;
+  --theme-secondary: #2563EB;
+  --theme-tertiary: #2DD4BF;
+  --theme-text: #22D3EE;
+  --theme-text-light: #67E8F9;
+  --theme-border: rgba(6, 182, 212, 0.38);
+  --theme-bg-subtle: rgba(6, 182, 212, 0.14);
+  --theme-glow: rgba(6, 182, 212, 0.35);
+}
+
+[data-theme="sovereign-gold"],
+html[data-theme="sovereign-gold"] {
+  --theme-accent-gradient: linear-gradient(135deg, #B45309 0%, #F59E0B 50%, #FDE047 100%);
+  --theme-primary: #F59E0B;
+  --theme-secondary: #D97706;
+  --theme-tertiary: #FDE047;
+  --theme-text: #FBBF24;
+  --theme-text-light: #FDE68A;
+  --theme-border: rgba(245, 158, 11, 0.4);
+  --theme-bg-subtle: rgba(245, 158, 11, 0.15);
+  --theme-glow: rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="bio-emerald"],
+html[data-theme="bio-emerald"] {
+  --theme-accent-gradient: linear-gradient(135deg, #047857 0%, #10B981 50%, #A3E635 100%);
+  --theme-primary: #10B981;
+  --theme-secondary: #059669;
+  --theme-tertiary: #A3E635;
+  --theme-text: #34D399;
+  --theme-text-light: #6EE7B7;
+  --theme-border: rgba(16, 185, 129, 0.38);
+  --theme-bg-subtle: rgba(16, 185, 129, 0.14);
+  --theme-glow: rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="crimson-berserker"],
+html[data-theme="crimson-berserker"] {
+  --theme-accent-gradient: linear-gradient(135deg, #991B1B 0%, #EF4444 50%, #FB7185 100%);
+  --theme-primary: #EF4444;
+  --theme-secondary: #991B1B;
+  --theme-tertiary: #FB7185;
+  --theme-text: #F87171;
+  --theme-text-light: #FCA5A5;
+  --theme-border: rgba(239, 68, 68, 0.38);
+  --theme-bg-subtle: rgba(239, 68, 68, 0.15);
+  --theme-glow: rgba(239, 68, 68, 0.35);
+}
+
+/* =========================================================================
+   DYNAMIC CLASS REMAPPING FOR NON-DEFAULT THEMES
+   ========================================================================= */
+
+[data-theme]:not([data-theme="solar-flame"]) .bg-gradient-to-r.from-red-600.to-orange-500,
+[data-theme]:not([data-theme="solar-flame"]) .bg-gradient-to-br.from-red-600.to-orange-500,
+[data-theme]:not([data-theme="solar-flame"]) .bg-gradient-to-tr.from-red-600.to-orange-500,
+[data-theme]:not([data-theme="solar-flame"]) .bg-gradient-to-r.from-orange-500.to-amber-400,
+[data-theme]:not([data-theme="solar-flame"]) [class*="from-red-600"][class*="to-orange-500"],
+[data-theme]:not([data-theme="solar-flame"]) [class*="from-orange-500"][class*="to-amber-400"] {
+  background-image: var(--theme-accent-gradient) !important;
+}
+
+[data-theme]:not([data-theme="solar-flame"]) .text-orange-400,
+[data-theme]:not([data-theme="solar-flame"]) .text-orange-500 {
+  color: var(--theme-text) !important;
+}
+
+[data-theme]:not([data-theme="solar-flame"]) .text-orange-300 {
+  color: var(--theme-text-light) !important;
+}
+
+[data-theme]:not([data-theme="solar-flame"]) .border-orange-500,
+[data-theme]:not([data-theme="solar-flame"]) .border-orange-500\/20,
+[data-theme]:not([data-theme="solar-flame"]) .border-orange-500\/25,
+[data-theme]:not([data-theme="solar-flame"]) .border-orange-500\/30,
+[data-theme]:not([data-theme="solar-flame"]) .border-orange-500\/40,
+[data-theme]:not([data-theme="solar-flame"]) .border-orange-500\/50,
+[data-theme]:not([data-theme="solar-flame"]) [class*="border-orange-500"] {
+  border-color: var(--theme-border) !important;
+}
+
+[data-theme]:not([data-theme="solar-flame"]) .bg-orange-500\/10,
+[data-theme]:not([data-theme="solar-flame"]) .bg-orange-500\/15,
+[data-theme]:not([data-theme="solar-flame"]) .bg-orange-500\/20,
+[data-theme]:not([data-theme="solar-flame"]) .bg-orange-500\/25,
+[data-theme]:not([data-theme="solar-flame"]) [class*="bg-orange-500\/"] {
+  background-color: var(--theme-bg-subtle) !important;
+}
+
+[data-theme]:not([data-theme="solar-flame"]) .bg-orange-500 {
+  background-color: var(--theme-primary) !important;
+}
+
+[data-theme]:not([data-theme="solar-flame"]) .shadow-orange-500\/25,
+[data-theme]:not([data-theme="solar-flame"]) [class*="shadow-orange-500"] {
+  box-shadow: 0 10px 25px -5px var(--theme-glow), 0 8px 10px -6px var(--theme-glow) !important;
+}
+
+/* Dynamic theme background mesh overrides */
+[data-theme="cyber-titan"] .bg-mesh {
+  background-image: 
+    radial-gradient(at 15% 15%, rgba(37, 99, 235, 0.22) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(6, 182, 212, 0.20) 0px, transparent 50%),
+    radial-gradient(at 50% 75%, rgba(45, 212, 191, 0.15) 0px, transparent 55%),
+    radial-gradient(at 80% 90%, rgba(30, 64, 175, 0.16) 0px, transparent 50%) !important;
+}
+
+[data-theme="sovereign-gold"] .bg-mesh {
+  background-image: 
+    radial-gradient(at 15% 15%, rgba(180, 83, 9, 0.22) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(245, 158, 11, 0.20) 0px, transparent 50%),
+    radial-gradient(at 50% 75%, rgba(253, 224, 71, 0.12) 0px, transparent 55%),
+    radial-gradient(at 80% 90%, rgba(217, 119, 6, 0.16) 0px, transparent 50%) !important;
+}
+
+[data-theme="bio-emerald"] .bg-mesh {
+  background-image: 
+    radial-gradient(at 15% 15%, rgba(4, 120, 87, 0.22) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(16, 185, 129, 0.20) 0px, transparent 50%),
+    radial-gradient(at 50% 75%, rgba(163, 230, 53, 0.12) 0px, transparent 55%),
+    radial-gradient(at 80% 90%, rgba(5, 150, 105, 0.16) 0px, transparent 50%) !important;
+}
+
+[data-theme="crimson-berserker"] .bg-mesh {
+  background-image: 
+    radial-gradient(at 15% 15%, rgba(153, 27, 27, 0.24) 0px, transparent 50%),
+    radial-gradient(at 85% 20%, rgba(239, 68, 68, 0.20) 0px, transparent 50%),
+    radial-gradient(at 50% 75%, rgba(244, 63, 94, 0.12) 0px, transparent 55%),
+    radial-gradient(at 80% 90%, rgba(136, 19, 55, 0.18) 0px, transparent 50%) !important;
+}
