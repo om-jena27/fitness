@@ -1,32 +1,75 @@
-# React + TypeScript + Vite
+# 💪 PeakForm — Fitness, Workout & Nutrition Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A modern, cross-platform fitness tracking web and mobile application (**Android APK included**) built with **React 19**, **TypeScript**, **Tailwind CSS**, **Supabase**, and **Capacitor**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **Today Dashboard (`TodayView`)**: Daily overview of workouts, nutrition targets, and activity progress.
+- **Workout Logging (`WorkoutsView`)**: Track exercises, sets, reps, and training sessions.
+- **Nutrition Tracking (`NutritionView`)**: Log meals, macros, and daily calorie intake.
+- **Progress Analytics (`ProgressView`)**: Visualize fitness milestones and performance trends over time.
+- **Built-in Fitness Calculators (`tools/`)**:
+  - **1RM Calculator** (`OneRepMaxModal`) — Estimate your one-rep maximum.
+  - **Plate Calculator** (`PlateCalculatorModal`) — Calculate barbell plate loading.
+  - **Maintenance Calorie Calculator** (`MaintenanceCalorieModal`) — Estimate daily TDEE/maintenance calories.
+- **Cross-Platform Mobile Support**: Packaged for Android via **Capacitor** (`android/`, `PeakForm.apk`).
+- **Cloud Sync**: Powered by **Supabase** (`@supabase/supabase-js`).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the Oxlint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+- **Frontend**: React 19, TypeScript, Vite, Tailwind CSS
+- **Icons & UI**: Lucide React, Canvas Confetti, `html5-qrcode`
+- **Backend / Auth**: Supabase
+- **Mobile**: Capacitor (`@capacitor/android`)
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+---
+
+## 🚀 Getting Started
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/om-jena27/fitness.git
+cd fitness
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### 2. Install dependencies
+```bash
+npm install
+```
+
+### 3. Run the development server
+```bash
+npm run dev
+```
+
+### 4. Build for production / Android
+```bash
+npm run build
+npx cap sync android
+```
+
+---
+
+## 📁 Project Structure
+
+```text
+fitness/
+├── src/
+│   ├── components/
+│   │   ├── views/         # Today, Workouts, Nutrition, Progress, Settings
+│   │   ├── tools/         # 1RM, Plate, and Maintenance Calorie calculators
+│   │   ├── home/          # Home dashboard widgets
+│   │   ├── modals/        # Interactive modals
+│   │   └── profile/       # User profile components
+│   ├── context/           # React context state management
+│   ├── services/          # API & Supabase services
+│   └── data/              # Exercise & nutrition data
+├── android/               # Capacitor Android project
+├── supabase/              # Supabase configuration & migrations
+├── capacitor.config.ts    # Capacitor config (com.peakform.fitness)
+└── PeakForm.apk           # Pre-built Android APK
+```
